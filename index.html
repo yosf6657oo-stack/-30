@@ -1,0 +1,70 @@
+<!DOCTYPE html><div id="hud">
+  <div class="stat-box">
+    <span>المستوى: <b id="hud-level">سهل</b></span>
+    <span>البوابات: <b id="hud-gates">0 / 3</b></span>
+    <span>الرموز: <b id="hud-symbols">0</b></span>
+    <span>النقاط: <b id="hud-score">0</b></span>
+  </div>
+  <div class="dev-badge">مطور اللعبة: عبد العزيز خالد الطيار</div>
+</div>
+
+<div id="controls-hint">التحكم: الأسهم أو WASD للتحرك | مسافة (Space) للقفز</div>
+
+<div id="touch-controls">
+  <div class="dpad">
+    <button class="touch-btn" id="btn-left">◀</button>
+    <button class="touch-btn" id="btn-up">▲</button>
+    <button class="touch-btn" id="btn-down">▼</button>
+    <button class="touch-btn" id="btn-right">▶</button>
+  </div>
+  <button class="touch-btn jump-btn" id="btn-jump">قفز</button>
+</div>
+
+<!-- شاشة البداية -->
+<div id="start-screen" class="overlay">
+  <div class="modal">
+    <div class="dev-tag">✨ مطور اللعبة: عبد العزيز خالد الطيار ✨</div>
+    <h1>متاهة الرموز والألغاز 3D</h1>
+    <p>تخطَّ الحواجز المتحركة، اجمع الرموز الغامضة، وأجب عن الأسئلة المدرسية لفتح البوابات والوصول للنهاية!</p>
+    <div class="level-buttons">
+      <button class="btn btn-easy" onclick="startGame('easy')">مستوى سهل (3 بوابات)</button>
+      <button class="btn btn-med" onclick="startGame('medium')">مستوى متوسط (4 بوابات)</button>
+      <button class="btn btn-hard" onclick="startGame('hard')">مستوى صعب (5 بوابات)</button>
+    </div>
+  </div>
+</div>
+
+<!-- شاشة اللغز والسؤال المدرسي -->
+<div id="quiz-screen" class="overlay hidden">
+  <div class="modal quiz-modal">
+    <div class="symbol-display" id="quiz-symbol">❖</div>
+    <span class="subject-tag" id="quiz-subject">الرياضيات</span>
+    <h2 id="quiz-question">السؤال هنا؟</h2>
+    <div class="options-grid" id="quiz-options"></div>
+    <p id="quiz-feedback"></p>
+  </div>
+</div>
+
+<!-- شاشة الفوز أو الخسارة -->
+<div id="end-screen" class="overlay hidden">
+  <div class="modal">
+    <div class="dev-tag">مطور اللعبة: عبد العزيز خالد الطيار</div>
+    <h1 id="end-title">أحسنت!</h1>
+    <p id="end-message">لقد أكملت التحدي بنجاح.</p>
+    <div class="final-stats" id="final-stats"></div>
+    <button class="btn btn-easy" onclick="returnToMenu()">العب مرة أخرى</button>
+  </div>
+</div>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
